@@ -1,6 +1,6 @@
 # 4lytics
 
-**Análise de tráfego e observabilidade web** · [English](README.en.md) · [Configuração própria](docs/configuracao.md)
+**Análise de tráfego e observabilidade web** · [English](README.en.md) · [Executar localmente](#executar-localmente) · [Arquitetura](#arquitetura) · [Configuração própria](docs/configuracao.md)
 
 [![CI](https://github.com/pedrocatapano/4lytics/actions/workflows/ci.yml/badge.svg)](https://github.com/pedrocatapano/4lytics/actions/workflows/ci.yml) · [MIT](LICENSE) · TypeScript · React · PostgreSQL · Cloudflare Workers
 
@@ -10,9 +10,9 @@ Uma campanha trouxe mais visitas. Quais páginas ganharam tráfego? Quantas sess
 
 *As capturas usam a loja de demonstração e dados fictícios.*
 
-## Primeira visita local
+## Executar localmente
 
-Use Node.js 24 e npm. O coletor roda na máquina e o PostgreSQL em memória usa PGlite. Não é preciso criar uma conta externa.
+Use Node.js 24 e npm. O coletor roda na máquina e o PostgreSQL em memória usa PGlite. Você pode testar sem conta externa ou chave de API.
 
 ~~~sh
 git clone https://github.com/pedrocatapano/4lytics.git
@@ -25,20 +25,39 @@ npm start
 2. Na [página de teste](http://127.0.0.1:4174/visita), autorize a medição e interaja com a página.
 3. Atualize o painel e confira a visita em **Sessões e IPs**. Ao reiniciar, o banco local é descartado.
 
-## Demonstração opcional
+### Demonstração opcional
 
-Execute `npm run demo` e abra a [loja de exemplo](http://127.0.0.1:4175/). Em **Visão geral**, compare períodos completos. Em **Sessões e IPs**, filtre por região. Em **Observabilidade**, compare métricas por dispositivo.
+Execute `npm run demo` e abra o [painel da loja de exemplo](http://127.0.0.1:4175/). Esse modo usa tráfego fictício.
+
+1. Em **Visão geral**, escolha um período e compare dias completos em **Comparativos**.
+2. Em **Sessões e IPs**, filtre por região e abra uma sessão para conferir visualizações, cliques e tempo ativo.
+3. Em **Observabilidade**, compare as métricas de desempenho entre diferentes tamanhos de tela.
 
 | [Distribuição geográfica](docs/images/geo.png) | [Desempenho](docs/images/performance.png) |
 | --- | --- |
 | ![Mapa geográfico](docs/images/geo.png) | ![Métricas de desempenho](docs/images/performance.png) |
 
-## Decisões técnicas
+## Arquitetura
 
-- **Reenvio de eventos.** O [SDK](packages/tracker-sdk/index.ts) preserva o identificador do evento quando repete um lote. O [teste HTTP](tools/smoke.ts) verifica se a persistência evita duplicatas.
-- **Separação de permissões.** O [coletor](services/collector/app.ts) recebe os lotes. O [painel](services/admin/api.ts) consulta os dados pelo vínculo da conta com o espaço. [Testes de acesso](tests/access.test.ts) verificam a leitura de IP pelo proprietário.
-- **Comparação de períodos.** O [relatório](services/reports/comparison.ts) indica lacunas de cobertura para distinguir ausência de tráfego de dias sem medição.
-- **Carga.** O [ensaio local](tools/budget-test.ts) reproduz rajadas, rejeições e falha do banco sem enviar tráfego a serviços externos.
+~~~mermaid
+flowchart LR
+  SDK[SDK no navegador] -->|Lotes de eventos| C[API de coleta]
+  C -->|Gravação restrita| PG[(PostgreSQL)]
+  UI[Painel React] --> A[API administrativa]
+  A -->|Consultas por espaço de trabalho| PG
+  A --> Auth[Supabase Auth no ambiente hospedado]
+~~~
+
+O [coletor](services/collector/app.ts) recebe os eventos dos sites. A [API administrativa](services/admin/api.ts) verifica a quais espaços de trabalho cada conta tem acesso antes de consultar os dados.
+
+### Decisões técnicas
+
+| Questão | Implementação | Como verificar |
+| --- | --- | --- |
+| O que acontece se a resposta se perder após a gravação? | O [SDK](packages/tracker-sdk/index.ts) preserva os identificadores no reenvio. O banco usa esses identificadores para evitar duplicatas. | [Teste de reenvio HTTP](tools/smoke.ts) |
+| Quem pode ver o IP completo? | O sistema [cifra os endereços](services/address.ts) e as [políticas do banco](database/migrations/012_access_records.sql) restringem a leitura ao proprietário do espaço. | [Testes de acesso](tests/access.test.ts) |
+| Como interpretar dias sem dados? | A [comparação de períodos](services/reports/comparison.ts) indica lacunas na cobertura para distinguir dias sem medição de dias sem tráfego. | [Testes de comparação](tests/comparison.test.ts) |
+| Como o coletor trata picos de tráfego? | Valida os lotes, aplica um limite por site e responde com HTTP 429 quando a cota é excedida. | [Teste de carga local](tools/budget-test.ts) |
 
 ## Testes
 
@@ -51,10 +70,12 @@ npm run test:browser
 npm run test:dashboard
 ~~~
 
-A [integração contínua](.github/workflows/ci.yml) também executa testes em PostgreSQL 17 descartável. O banco de teste precisa ser isolado.
+A [integração contínua](.github/workflows/ci.yml) também executa testes em PostgreSQL 17 descartável. O [teste nativo](tools/postgres-test.ts) cria papéis e tabelas. Execute-o apenas em uma instância isolada.
 
 ## Conectar um site
 
-Use [sua infraestrutura](docs/configuracao.md), siga o [guia do SDK](docs/instalacao.md) e confira a [retenção](docs/banco.md). O SDK inicia desativado. A medição de sessões pode incluir IP integral. Consulte as [regras de acesso e localização](docs/acessos.md) antes de ativá-la.
+Consulte o [guia do SDK](docs/instalacao.md), o [coletor](services/collector/app.ts) e a [API do painel](docs/painel.md). Para [hospedar o 4lytics](docs/configuracao.md), configure seu próprio [banco e a retenção dos dados](docs/banco.md), a autenticação, as conexões dos Workers, as chaves de criptografia e as origens autorizadas. Use os perfis da demonstração apenas na máquina local.
+
+O SDK inicia desativado. A medição de sessões pode incluir o IP completo. Consulte as [regras de coleta e acesso](docs/acessos.md) antes de ativá-la. A localização é aproximada e várias pessoas podem compartilhar o mesmo IP.
 
 [Licença MIT](LICENSE) · [Fontes cartográficas](docs/acessos.md)
