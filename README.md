@@ -1,18 +1,18 @@
 # 4lytics
 
-**Web analytics and observability** · [Português](README.pt-BR.md) · [Run locally](#run-locally) · [Architecture](#architecture)
+**Análise de tráfego e observabilidade web** · [English](README.en.md) · [Configuração própria](docs/configuracao.md)
 
 [![CI](https://github.com/pedrocatapano/4lytics/actions/workflows/ci.yml/badge.svg)](https://github.com/pedrocatapano/4lytics/actions/workflows/ci.yml) · [MIT](LICENSE) · TypeScript · React · PostgreSQL · Cloudflare Workers
 
-A traffic spike shows up on Monday. Which pages drove it? Did visitors reach the contact button? Was the site slower on mobile? 4lytics connects traffic comparisons, session journeys and browser performance in a single dashboard.
+Uma campanha trouxe mais visitas. Quais páginas ganharam tráfego? Quantas sessões chegaram ao contato? O tempo de carregamento mudou no celular? O 4lytics reúne essas perguntas em um painel com comparações por período, navegação e desempenho do navegador.
 
-![Traffic dashboard showing page views over 14 days and acquisition sources](docs/images/overview.png)
+![Visão geral do tráfego na demonstração](docs/images/overview.png)
 
-*Local demo with synthetic data. The dashboard and detailed guides are in Brazilian Portuguese.*
+*As capturas usam a loja de demonstração e dados fictícios.*
 
-## Run locally
+## Primeira visita local
 
-Use Node.js 24 and npm. The local app starts a local collector and an in-memory PostgreSQL database via PGlite. No cloud account or API key is required.
+Use Node.js 24 e npm. O coletor roda na máquina e o PostgreSQL em memória usa PGlite. Não é preciso criar uma conta externa.
 
 ~~~sh
 git clone https://github.com/pedrocatapano/4lytics.git
@@ -21,40 +21,26 @@ npm ci
 npm start
 ~~~
 
-Open [the sample site](http://127.0.0.1:4174/visita), allow measurement and interact with it. Refresh [your dashboard](http://127.0.0.1:4174/). It starts with zero visits. Restarting clears the local database.
+1. Abra o [painel vazio](http://127.0.0.1:4174/).
+2. Na [página de teste](http://127.0.0.1:4174/visita), autorize a medição e interaja com a página.
+3. Atualize o painel e confira a visita em **Sessões e IPs**. Ao reiniciar, o banco local é descartado.
 
-### Optional demo
+## Demonstração opcional
 
-For a populated dashboard, run `npm run demo` and open [the demo](http://127.0.0.1:4175/). This mode loads synthetic traffic. Try this short investigation.
+Execute `npm run demo` e abra a [loja de exemplo](http://127.0.0.1:4175/). Em **Visão geral**, compare períodos completos. Em **Sessões e IPs**, filtre por região. Em **Observabilidade**, compare métricas por dispositivo.
 
-1. In **Visão geral**, select a date range and compare completed days under **Comparativos**.
-2. In **Sessões e IPs**, select a region and inspect a session's views, clicks and active time.
-3. In **Observabilidade**, compare browser metrics across device sizes.
-
-| [Geography](docs/images/geo.png) | [Web performance](docs/images/performance.png) |
+| [Distribuição geográfica](docs/images/geo.png) | [Desempenho](docs/images/performance.png) |
 | --- | --- |
-| ![Geography](docs/images/geo.png) | ![Performance](docs/images/performance.png) |
+| ![Mapa geográfico](docs/images/geo.png) | ![Métricas de desempenho](docs/images/performance.png) |
 
+## Decisões técnicas
 
-## Architecture
+- **Reenvio de eventos.** O [SDK](packages/tracker-sdk/index.ts) preserva o identificador do evento quando repete um lote. O [teste HTTP](tools/smoke.ts) verifica se a persistência evita duplicatas.
+- **Separação de permissões.** O [coletor](services/collector/app.ts) recebe os lotes. O [painel](services/admin/api.ts) consulta os dados pelo vínculo da conta com o espaço. [Testes de acesso](tests/access.test.ts) verificam a leitura de IP pelo proprietário.
+- **Comparação de períodos.** O [relatório](services/reports/comparison.ts) indica lacunas de cobertura para distinguir ausência de tráfego de dias sem medição.
+- **Carga.** O [ensaio local](tools/budget-test.ts) reproduz rajadas, rejeições e falha do banco sem enviar tráfego a serviços externos.
 
-~~~mermaid
-flowchart LR
-  SDK[Browser SDK] -->|Event batches| C[Collection API]
-  C -->|Restricted writes| PG[(PostgreSQL)]
-  UI[React dashboard] --> A[Admin API]
-  A -->|Workspace-scoped queries| PG
-  A --> Auth[Supabase Auth in hosted mode]
-~~~
-
-| Engineering question | Implementation | Evidence |
-| --- | --- | --- |
-| What if a request times out after a write? | The [SDK](packages/tracker-sdk/index.ts) reuses event IDs on retry. The database deduplicates them. | [HTTP replay test](tools/smoke.ts) |
-| Who can read a visitor's IP? | [Address encryption and lookup](services/address.ts) plus [owner-scoped database policies](database/migrations/012_access_records.sql). | [Access tests](tests/access.test.ts) |
-| How do reports handle missing days? | [Period comparison](services/reports/comparison.ts) tracks data coverage alongside changes. | [Comparison tests](tests/comparison.test.ts) |
-| How does the collector handle bursts? | Validated batches, per-site limits and backpressure via HTTP 429. | [Local load test](tools/budget-test.ts) |
-
-## Verification
+## Testes
 
 ~~~sh
 npm run check
@@ -65,12 +51,10 @@ npm run test:browser
 npm run test:dashboard
 ~~~
 
-[CI](.github/workflows/ci.yml) also exercises a disposable PostgreSQL 17 instance. The [native test](tools/postgres-test.ts) creates roles and tables and requires an isolated database.
+A [integração contínua](.github/workflows/ci.yml) também executa testes em PostgreSQL 17 descartável. O banco de teste precisa ser isolado.
 
-## Integrating a site
+## Conectar um site
 
-Start with the [SDK guide](docs/instalacao.md), [collector](services/collector/app.ts) and [dashboard API](docs/painel.md). For [hosted use](docs/configuracao.md), configure your own [database and retention](docs/banco.md), authentication, Worker bindings, encryption keys and allowed origins. Local demo identities are for loopback use only.
+Use [sua infraestrutura](docs/configuracao.md), siga o [guia do SDK](docs/instalacao.md) e confira a [retenção](docs/banco.md). O SDK inicia desativado. A medição de sessões pode incluir IP integral. Consulte as [regras de acesso e localização](docs/acessos.md) antes de ativá-la.
 
-The SDK starts disabled. Session tracking can process full IP addresses. Review [data collection and access](docs/acessos.md) before enabling it. Location is approximate, and an IP address can represent several people.
-
-[MIT license](LICENSE) · [Map data and sources](docs/acessos.md)
+[Licença MIT](LICENSE) · [Fontes cartográficas](docs/acessos.md)
