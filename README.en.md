@@ -1,5 +1,7 @@
 # 4lytics
 
+**[Launch live demo](https://pedrocatapano.github.io/4lytics/)** · Explore the dashboard without signing in. Data is synthetic and changes disappear on reload. The first visit downloads PostgreSQL in WebAssembly.
+
 **Web analytics and observability** · [Português](README.md) · [Run locally](#run-locally) · [Architecture](#architecture)
 
 [![CI](https://github.com/pedrocatapano/4lytics/actions/workflows/ci.yml/badge.svg)](https://github.com/pedrocatapano/4lytics/actions/workflows/ci.yml) · [MIT](LICENSE) · TypeScript · React · PostgreSQL · Cloudflare Workers

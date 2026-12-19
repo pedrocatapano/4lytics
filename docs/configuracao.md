@@ -45,3 +45,9 @@ npx wrangler deploy --config wrangler.admin.local.jsonc --dry-run
 ~~~
 
 As simulações conferem o empacotamento. Verifique os vínculos e as rotas da sua conta separadamente. Para publicar, execute os mesmos comandos sem `--dry-run`. Confirme que `/health` responde na coleta e que `/api/v1/context` do painel exige autenticação. Cadastre seu domínio em **Sites**, gere o [SDK](instalacao.md) e valide a primeira visita. Consulte o [guia do painel](painel.md) para conhecer as permissões.
+
+## Demonstração pública
+
+O comando `npm run build:demo` cria a versão estática em `dist/showcase` para o caminho `/4lytics/`. Para outro caminho, ajuste `base` em [tools/build-demo.ts](../tools/build-demo.ts). Publique apenas o conteúdo dessa pasta. Para testar, use `npx vite preview --outDir dist/showcase --base /4lytics/`.
+
+Cada aba inicializa seu próprio PGlite, executa as migrações locais e carrega dados fictícios. A API do painel funciona no navegador. Não há coletor remoto, autenticação real nem armazenamento compartilhado. Não use dados reais na demonstração.

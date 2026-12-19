@@ -1,5 +1,7 @@
 # 4lytics
 
+**[Abrir demonstração](https://pedrocatapano.github.io/4lytics/)** · Explore o painel sem login. Os dados são fictícios e as alterações ficam na aba até recarregar. O primeiro acesso baixa o PostgreSQL em WebAssembly.
+
 **Análise de tráfego e observabilidade web** · [English](README.en.md) · [Executar localmente](#executar-localmente) · [Arquitetura](#arquitetura) · [Configuração própria](docs/configuracao.md)
 
 [![CI](https://github.com/pedrocatapano/4lytics/actions/workflows/ci.yml/badge.svg)](https://github.com/pedrocatapano/4lytics/actions/workflows/ci.yml) · [MIT](LICENSE) · TypeScript · React · PostgreSQL · Cloudflare Workers
@@ -56,7 +58,7 @@ O [coletor](services/collector/app.ts) recebe os eventos dos sites. A [API admin
 | --- | --- | --- |
 | O que acontece se a resposta se perder após a gravação? | O [SDK](packages/tracker-sdk/index.ts) preserva os identificadores no reenvio. O banco usa esses identificadores para evitar duplicatas. | [Teste de reenvio HTTP](tools/smoke.ts) |
 | Quem pode ver o IP completo? | O sistema [cifra os endereços](services/address.ts) e as [políticas do banco](database/migrations/012_access_records.sql) restringem a leitura ao proprietário do espaço. | [Testes de acesso](tests/access.test.ts) |
-| Como interpretar dias sem dados? | A [comparação de períodos](services/reports/comparison.ts) indica lacunas na cobertura para distinguir dias sem medição de dias sem tráfego. | [Testes de comparação](tests/comparison.test.ts) |
+| Como interpretar dias sem dados? | A [comparação de períodos](services/reports/comparison.ts) sinaliza dias sem dados e omite a variação quando a cobertura é incompleta. As contagens sozinhas não distinguem falta de tráfego de falha na coleta. | [Testes de comparação](tests/comparison.test.ts) |
 | Como o coletor trata picos de tráfego? | Valida os lotes, aplica um limite por site e responde com HTTP 429 quando a cota é excedida. | [Teste de carga local](tools/budget-test.ts) |
 
 ## Testes

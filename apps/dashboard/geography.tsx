@@ -25,7 +25,7 @@ function useMap(country?: string) {
   useEffect(() => {
     if (!country || !/^[A-Z]{2}$/.test(country)) return
     const ctrl = new AbortController()
-    fetch('/regions/' + country + '.json', {
+    fetch(import.meta.env.BASE_URL + 'regions/' + country + '.json', {
       signal: ctrl.signal,
       credentials: 'omit',
       referrerPolicy: 'no-referrer',

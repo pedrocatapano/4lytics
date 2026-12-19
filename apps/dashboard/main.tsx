@@ -18,7 +18,7 @@ import {
 } from 'lucide-react'
 import {
   init,
-  demo,
+  demo, showcase,
   clean,
   login,
   verifyCode,
@@ -156,7 +156,7 @@ function Login({ start }: { start: () => void }) {
     <main className="login">
       <div className="panel">
         {brand}
-        <h1>{demo ? (clean ? 'Ambiente local' : 'Demonstração local') : 'Acesso administrativo'}</h1>
+        <h1>{demo ? (clean ? 'Ambiente local' : showcase ? 'Demonstração' : 'Demonstração local') : 'Acesso administrativo'}</h1>
         {demo ? (
           <>
             <p>
@@ -666,7 +666,7 @@ function Console({ exit }: { exit: () => void }) {
               <TestPerformance key={site.id} siteId={site.id} refresh={() => requestRefresh((n) => n + 1)} />
             )}
           <footer>
-            {demo ? 'Ambiente local · Dados descartados ao reiniciar' : 'Área administrativa'}
+            {showcase ? 'Demonstração · Dados fictícios · Alterações descartadas ao recarregar' : demo ? 'Ambiente local · Dados descartados ao reiniciar' : 'Área administrativa'}
             {historical && ' · Dias em UTC, incluindo hoje'}
             {historical && lastRead && !stale && ' · Leitura às ' + lastRead}
           </footer>
@@ -707,7 +707,7 @@ function App() {
     window.addEventListener('session-ended', end)
     init()
       .then(async () => {
-        if (demo && !localStorage.getItem('demo-entered')) {
+        if (demo && !showcase && !localStorage.getItem('demo-entered')) {
           const existing = await fetch('/api/v1/context')
           if (existing.status === 401) await login('owner')
           localStorage.setItem('demo-entered', 'yes')
@@ -724,7 +724,7 @@ function App() {
       {phase === 'error' ? (
         <button onClick={() => location.reload()}>Falha ao iniciar. Tentar novamente</button>
       ) : (
-        'Carregando…'
+        showcase ? '4lytics · Preparando a loja de demonstração no navegador…' : 'Carregando…'
       )}
     </div>
   )

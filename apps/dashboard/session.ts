@@ -34,7 +34,15 @@ export let clean = false
 export let demoCollector = ''
 export let installCollector: string | undefined
 
+export const showcase = import.meta.env.MODE === 'showcase'
+let local: Awaited<ReturnType<typeof import('./showcase.ts').start>> | undefined
+
 export async function init() {
+  if (import.meta.env.MODE === 'showcase') {
+    local = await (await import('./showcase.ts')).start()
+    demo = true
+    return
+  }
   const response = await fetch('/api/config', { cache: 'no-store' })
   if (!response.ok) throw new Error('Configuração indisponível.')
   const config: Config = await response.json()
@@ -60,6 +68,7 @@ export async function verifyCode(factorId: string, code: string) {
 }
 
 export async function login(role: Role, form?: FormData, setup = false): Promise<Enrollment | undefined> {
+  if (local) { local.switchUser(role); return }
   if (demo) {
     const response = await fetch('/api/session/' + role, { method: 'POST' })
     if (!response.ok) throw new Error()
@@ -89,6 +98,7 @@ export async function login(role: Role, form?: FormData, setup = false): Promise
 }
 
 export async function logout() {
+  if (local) { local.switchUser(null); return }
   if (demo) {
     if (!(await fetch('/api/session', { method: 'DELETE' })).ok) throw new Error()
   } else if (client) {
@@ -104,7 +114,8 @@ export async function api<T>(path: string, method = 'GET', body?: unknown, signa
     if (data.session) headers.set('Authorization', 'Bearer ' + data.session.access_token)
   }
   if (body) headers.set('Content-Type', 'application/json')
-  const response = await fetch('/api/v1/' + path, {
+  const send = local?.request ?? fetch
+  const response = await send('/api/v1/' + path, {
     headers,
     signal,
     method,
