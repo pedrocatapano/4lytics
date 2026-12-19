@@ -1,0 +1,263 @@
+.infrastructure {
+  --ok: #49d4b3;
+  --fault: #ff887f;
+  --caution: #f4b768;
+}
+.infrastructure h2,
+.infronow,
+.serviceState,
+.retention,
+.checkread,
+.sizeitem > div:first-child {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.infrastructure h2 svg,
+.retention svg {
+  color: var(--muted);
+}
+.infronow {
+  margin-bottom: 15px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.infronow span,
+.serviceState span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.infronow .checking {
+  color: #88bafb;
+}
+.services,
+.spacegrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 15px;
+}
+.infrastructure .panel {
+  margin-bottom: 16px;
+  padding: 18px;
+}
+.service h2 {
+  font-size: 14px;
+}
+.serviceState {
+  margin: 16px 0 7px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.infrastructure .ok {
+  color: var(--ok);
+}
+.infrastructure .failed {
+  color: var(--fault);
+}
+.infrastructure .timeout,
+.infrastructure .warn {
+  color: var(--caution);
+}
+.service strong,
+.spacetotals strong {
+  display: block;
+  font-size: 26px;
+  letter-spacing: -0.7px;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+.service p {
+  border-top: 1px solid var(--line);
+  margin: 14px 0 0;
+  padding-top: 11px;
+  font-size: 12px;
+}
+.infrastructure small {
+  font-size: 12px;
+  line-height: 1.5;
+}
+.checks p,
+.spacetotals p {
+  font-size: 13px;
+  margin: 10px 0 16px;
+}
+.checks b,
+.checkread b,
+.sizeitem b {
+  color: #dbe6f2;
+  font-weight: 500;
+}
+.checkgrid {
+  display: grid;
+  grid-template-columns: 56px repeat(30, minmax(0, 1fr));
+  gap: 4px;
+}
+.checknames,
+.checkcol {
+  display: grid;
+  grid-template-rows: repeat(3, 20px);
+  gap: 8px;
+  padding: 0;
+  border: 0;
+  align-items: stretch;
+  background: none;
+  min-width: 0;
+  justify-content: stretch;
+}
+.checknames {
+  font-size: 12px;
+  color: #c3cedb;
+  line-height: 20px;
+}
+.checkcol span {
+  border-radius: 3px;
+  background: #232b36;
+}
+.checkcol .ok,
+.checkcol .failed,
+.checkcol .timeout {
+  background: currentColor;
+}
+.checkcol .unknown,
+.checkcol .unconfigured {
+  background: repeating-linear-gradient(135deg, #495666 0 4px, #313a48 4px 8px);
+}
+.checkcol[aria-pressed='true'] span {
+  box-shadow: inset 0 0 0 1px #edf5ff;
+}
+.checkread {
+  gap: 10px 20px;
+  flex-wrap: wrap;
+  margin: 16px 0 10px;
+  color: #c5d1df;
+  font-size: 12px;
+}
+.spacegrid {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.55fr);
+  gap: 24px;
+  align-items: center;
+  margin: 18px 0;
+}
+.spacetotals strong {
+  margin-top: 7px;
+}
+.retention {
+  font-size: 13px;
+  border-top: 1px solid var(--line);
+  padding: 15px 0 8px;
+}
+.sizeitem > div:first-child {
+  justify-content: space-between;
+  font-size: 12px;
+  color: #c5d1df;
+}
+.sizeitem + .sizeitem {
+  margin-top: 11px;
+}
+.sizeitem .track div {
+  background: #78a9ee;
+}
+.sizeitem:nth-child(2n) .track div {
+  background: #9c95e6;
+}
+.sizeitem:last-child .track div {
+  background: var(--ok);
+}
+.spaceuse button {
+  font-size: 12px;
+  padding: 7px 10px;
+}
+@media (max-width: 1070px) {
+  .infrastructure .panel {
+    padding: 14px;
+  }
+  .services {
+    gap: 10px;
+  }
+  .service h2 {
+    font-size: 13px;
+  }
+  .service small {
+    font-size: 11px;
+  }
+}
+@media (max-width: 740px) {
+  .services,
+  .spacegrid {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  .service {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 8px;
+  }
+  .service .serviceState,
+  .service strong,
+  .service p {
+    margin: 0;
+  }
+  .service .serviceState {
+    justify-self: end;
+    font-size: 12px;
+  }
+  .service strong {
+    font-size: 20px;
+  }
+  .service small {
+    align-self: center;
+    justify-self: end;
+  }
+  .service p {
+    grid-column: span 2;
+    padding-top: 7px;
+  }
+  .infrastructure .panel {
+    margin-bottom: 11px;
+  }
+  .spacegrid {
+    gap: 17px;
+  }
+  .checkgrid {
+    gap: 2px;
+    grid-template-columns: 49px repeat(30, minmax(0, 1fr));
+  }
+  .checkread {
+    gap: 8px 14px;
+  }
+  .infrastructure .row {
+    flex-wrap: wrap;
+  }
+  .infrastructure h2 {
+    font-size: 14px;
+  }
+  .infrastructure .row small {
+    font-size: 11px;
+  }
+  .checkcol span {
+    border-radius: 2px;
+  }
+  .infraheadline {
+    flex-wrap: wrap;
+  }
+}
+@media (max-width: 380px) {
+  .service h2 {
+    font-size: 12px;
+  }
+  .service .serviceState {
+    font-size: 11px;
+  }
+  .service h2 svg {
+    display: none;
+  }
+  .checkgrid {
+    gap: 1px;
+  }
+  .service small {
+    max-width: 135px;
+    text-align: right;
+  }
+}

@@ -1,0 +1,139 @@
+.utmMix {
+  margin-bottom: 16px;
+}
+.utmMix .row {
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+.utmBar {
+  display: flex;
+  height: 14px;
+  gap: 3px;
+  margin: 18px 0 14px;
+  border-radius: 5px;
+  overflow: hidden;
+}
+.utmLegend,
+.utmLegend span {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.utmLegend {
+  gap: 10px 25px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.utmLegend b {
+  color: #edf1f5;
+  font-weight: 600;
+}
+.utmLine {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) repeat(3, minmax(94px, 13%)) minmax(65px, 10%) 37px;
+  align-items: center;
+  text-align: right;
+  gap: 12px;
+  padding: 12px 0;
+  font-size: 14px;
+}
+.utmLine strong {
+  font-weight: 600;
+}
+.utmLine small {
+  margin-top: 3px;
+}
+.utmLine > *:first-child {
+  text-align: left;
+}
+.utmLine + .utmLine {
+  border-top: 1px solid var(--line);
+}
+.utmLine:last-child {
+  padding-bottom: 0;
+}
+.utmLine > span > small {
+  display: none;
+}
+.utmLine:not(.utmHead) > span:nth-child(5),
+.utmLine button {
+  color: var(--green);
+}
+.utmHead {
+  font-size: 12px;
+  color: var(--muted);
+  padding-top: 0;
+}
+.utmEditor .row {
+  justify-content: space-between;
+}
+.utmEditor p {
+  margin: 14px 0;
+}
+.utmEditor textarea {
+  width: 100%;
+  margin: 12px 0;
+  font: 13px/1.5 monospace;
+  resize: vertical;
+  overflow-wrap: anywhere;
+}
+.utmEditor input,
+.utmEditor select {
+  min-width: 0;
+  width: 100%;
+}
+.utmEditor h2 {
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.utmArchive {
+  border-top: 1px solid var(--line);
+  padding-top: 14px;
+}
+.utmArchive button {
+  color: #efbf81;
+}
+@media (max-width: 760px) {
+  .utmLine {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    text-align: left;
+    gap: 10px;
+  }
+  .utmLine > div {
+    grid-column: 1/-1;
+    grid-row: 1;
+    padding-right: 38px;
+  }
+  .utmLine > button {
+    grid-column: 4;
+    grid-row: 1;
+    justify-self: end;
+  }
+  .utmLine > span > small {
+    display: block;
+    font-size: 11px;
+    margin-bottom: 3px;
+  }
+  .utmHead {
+    display: none;
+  }
+  .utmResults {
+    padding: 14px;
+  }
+}
+@media (max-width: 410px) {
+  .utmLine {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .utmLine > button {
+    grid-column: 2;
+  }
+  .utmStats .metric span {
+    font-size: 12px;
+    gap: 5px;
+  }
+  .utmStats .metric span svg {
+    display: none;
+  }
+}

@@ -1,0 +1,251 @@
+.installopen,
+.sdkfile {
+  color: var(--green);
+}
+.installopen {
+  margin-left: auto;
+}
+dialog.install {
+  width: min(700px, 96vw);
+  max-height: 92dvh;
+  padding: 20px;
+  overflow-wrap: anywhere;
+}
+.install h3 {
+  font-size: 15px;
+  margin: 0;
+}
+.install .row {
+  justify-content: space-between;
+  gap: 8px;
+}
+.install p {
+  margin: 8px 0 12px;
+  line-height: 1.55;
+  font-size: 13px;
+  color: #adbacb;
+}
+.install p.installname {
+  margin-top: 0;
+}
+.installsteps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4px;
+  margin: 12px 0 16px;
+  padding: 4px;
+  border-radius: 10px;
+  background: #0e1319;
+}
+.installsteps button {
+  background: none;
+  border-color: transparent;
+  color: var(--muted);
+}
+.installsteps button[aria-current] {
+  color: var(--green);
+  background: #15312e;
+}
+.installsteps span {
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  font-size: 11px;
+  width: 19px;
+  height: 19px;
+  display: inline-grid;
+  place-items: center;
+}
+.checks,
+.receipt {
+  margin: 14px 0;
+  border-radius: 9px;
+  border: 1px solid var(--line);
+  background: #10151c;
+  padding: 0 15px;
+}
+.installcheck {
+  display: flex;
+  gap: 11px;
+  padding: 14px 0;
+  font-size: 13px;
+}
+.installcheck svg,
+.confirmed svg {
+  flex-shrink: 0;
+}
+.installcheck + .installcheck {
+  border-top: 1px solid var(--line);
+}
+.installcheck p {
+  margin: 4px 0 0;
+}
+.install p.installnote,
+.install p[role='alert'] {
+  color: #efbf81;
+}
+.installactions,
+.installoptions,
+.installtrial,
+.receipt form {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: space-between;
+}
+.installactions {
+  margin-top: 14px;
+}
+.installactions .primary {
+  margin-left: auto;
+}
+.installoptions label {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  min-width: 0;
+}
+.installoptions select {
+  width: 145px;
+  max-width: 100%;
+  text-overflow: ellipsis;
+}
+.install .sdkfile {
+  color: #a8c4ff;
+  border-color: #445779;
+  background: #1d2b43;
+}
+.install .sdkextras,
+.snippet summary {
+  font-size: 13px;
+  color: #cbd3e0;
+}
+.install .sdkextras {
+  border-block: 1px solid var(--line);
+  padding: 10px 0;
+}
+.sdkextras summary,
+.snippet summary {
+  cursor: pointer;
+}
+.sdkextras[open] summary {
+  margin-bottom: 10px;
+}
+.snippet summary {
+  padding: 10px 12px;
+}
+.install .snippet button {
+  font-size: 12px;
+}
+.install .snippet > div {
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.install .checks,
+.install .receipt,
+.install .snippet,
+.install .installsteps {
+  border-radius: 4px;
+}
+.install .snippet pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.snippet {
+  background: #0a0f14;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  margin: 14px 0;
+  overflow: hidden;
+}
+.snippet > div {
+  background: #10151c;
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 12px;
+  font-size: 13px;
+}
+.snippet pre {
+  margin: 0;
+  max-height: clamp(120px, calc(92dvh - 600px), 240px);
+  overflow: auto;
+  padding: 14px;
+  line-height: 1.6;
+}
+.snippet code {
+  color: #d7dfea;
+}
+.receipt {
+  padding: 16px;
+}
+.receipt form {
+  align-items: end;
+  margin: 12px 0;
+}
+.receipt form label {
+  min-width: 0;
+  flex: 1 1 290px;
+  margin: 0;
+  font-size: 12px;
+}
+.receipt input {
+  width: 100%;
+  min-width: 0;
+  font: 12px monospace;
+  padding: 10px;
+}
+.receipt summary {
+  cursor: pointer;
+  color: #bdc9da;
+  font-size: 13px;
+  margin-top: 16px;
+}
+.receipt .confirmed {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--green);
+}
+.installtrial p {
+  flex: 1 1 280px;
+  margin: 0;
+}
+@media (max-width: 530px) {
+  .installopen {
+    margin-left: 0;
+  }
+  dialog.install {
+    padding: 14px;
+  }
+  .installsteps button {
+    font-size: 12px;
+    gap: 5px;
+    padding-inline: 1px;
+  }
+  .installsteps span {
+    display: none;
+  }
+  .install .row h3 {
+    font-size: 14px;
+  }
+  .checks,
+  .receipt {
+    padding-inline: 11px;
+  }
+  .snippet pre {
+    max-height: 180px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+  .snippet button {
+    font-size: 12px;
+    padding: 6px;
+  }
+  .install .row h2 {
+    font-size: 18px;
+  }
+}

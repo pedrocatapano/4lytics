@@ -1,0 +1,53 @@
+{
+  "name": "4lytics",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "start": "npm run dashboard -- --empty",
+    "demo": "npm run dashboard:preview",
+    "check": "tsc --noEmit --noUnusedLocals --noUnusedParameters",
+    "test": "vitest run",
+    "dev": "node tools/local.ts",
+    "bundle": "wrangler deploy --dry-run --outdir dist",
+    "smoke": "node tools/smoke.ts",
+    "test:postgres": "node tools/postgres-test.ts",
+    "test:browser": "playwright test",
+    "build:sdk": "esbuild packages/tracker-sdk/index.ts --bundle --format=esm --minify --outfile=dist/tracker.js && esbuild packages/tracker-sdk/performance.ts --bundle --format=esm --minify --outfile=dist/performance.js",
+    "build:dashboard": "esbuild packages/tracker-sdk/index.ts --bundle --minify --format=iife --global-name=FourlyticsSDK --outfile=dist/sdk-inline.js && vite build apps/dashboard --outDir ../../dist/web && esbuild packages/tracker-sdk/index.ts --bundle --format=esm --minify --outfile=dist/web/sdk/v1/tracker.js",
+    "dashboard": "npm run build:dashboard && node tools/dashboard.ts",
+    "bundle:admin": "wrangler deploy --dry-run --config wrangler.admin.jsonc --outdir dist/admin-worker",
+    "test:dashboard": "npm run build:dashboard && playwright test --config playwright.dashboard.config.ts",
+    "dashboard:preview": "npm run build:dashboard && node tools/dashboard.ts --preview"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.120.1",
+    "hono": "^5.0.3",
+    "jose": "^6.3.1",
+    "lucide-react": "^1.93.0",
+    "pg": "^8.23.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "web-vitals": "6.2.3",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261214.1",
+    "@electric-sql/pglite": "^0.6.3",
+    "@hono/node-server": "^2.1.13",
+    "@playwright/test": "^1.66.0",
+    "@types/node": "^24.19.5",
+    "@types/pg": "^8.23.1",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "esbuild": "^0.28.2",
+    "prettier": "^3.10.3",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.4",
+    "vitest": "^5.1.2",
+    "wrangler": "^4.173.1"
+  }
+}

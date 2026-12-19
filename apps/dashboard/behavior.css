@@ -1,0 +1,194 @@
+.auto,
+.segments,
+.bar span,
+.testbox label,
+.testbox h2 {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.auto {
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  padding-left: 10px;
+  color: var(--muted);
+  gap: 0;
+  background: #11171e;
+}
+.auto select {
+  background: transparent;
+  font-size: 12px;
+  padding: 9px 6px;
+  border: 0;
+}
+.segments {
+  margin: 0 0 16px;
+  flex-wrap: wrap;
+}
+.segments select {
+  font-size: 13px;
+  max-width: 100%;
+  flex: 0 1 auto;
+}
+.presence .metric {
+  white-space: normal;
+}
+.presence .metric small {
+  font-size: 12px;
+}
+.breakdown {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 15px;
+  margin-bottom: 16px;
+}
+.breakdown .panel,
+.formulas,
+.testbox {
+  padding: 18px;
+}
+.breakdown p,
+.formulas p,
+.testbox p {
+  margin: 6px 0 17px;
+}
+.bar > div:first-child {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto 52px;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  margin-top: 13px;
+}
+.bar span {
+  color: #c0cbd8;
+}
+.bar small {
+  justify-content: end;
+  font-size: 12px;
+}
+.bar strong {
+  font-weight: 500;
+}
+.track {
+  height: 6px;
+  border-radius: 3px;
+  background: #252e38;
+  margin-top: 7px;
+  overflow: hidden;
+}
+.track div {
+  height: 100%;
+  border-radius: 3px;
+}
+.formulas summary {
+  cursor: pointer;
+  font-size: 13px;
+  color: #c7d4df;
+}
+.formulas p:last-child {
+  margin-bottom: 0;
+}
+.testbox {
+  margin-top: 16px;
+}
+.testbox label {
+  font-size: 13px;
+  cursor: pointer;
+}
+.testbox input {
+  margin: 0;
+  width: 16px;
+  height: 16px;
+  accent-color: var(--green);
+}
+.testbox small {
+  margin-top: 12px;
+}
+@media (max-width: 1160px) {
+  .breakdown {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .sources {
+    grid-row: span 2;
+  }
+  .presence .metric span {
+    font-size: 12px;
+    white-space: normal;
+  }
+  .presence .metric {
+    align-content: start;
+  }
+}
+@media (max-width: 830px) {
+  .headline {
+    flex-wrap: wrap;
+  }
+  .presence {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 660px) {
+  .breakdown {
+    grid-template-columns: 1fr;
+  }
+  .headline h1 {
+    flex-basis: 100%;
+  }
+  .testbox .row {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .auto select {
+    padding: 6px 1px;
+    font-size: 11px;
+  }
+  .auto svg {
+    display: none;
+  }
+  .auto {
+    padding-left: 4px;
+  }
+  .periods {
+    flex: 1;
+  }
+  .periods button {
+    padding: 6px 3px;
+    font-size: 11px;
+    flex: 1;
+  }
+  .refresh {
+    margin: 0;
+    padding: 7px;
+  }
+  .headline {
+    gap: 6px;
+  }
+  .segments select {
+    font-size: 12px;
+    padding: 7px;
+    max-width: 49%;
+  }
+  .segments {
+    gap: 5px;
+  }
+  .presence .metric strong {
+    font-size: 19px;
+  }
+  .presence .metric span {
+    font-size: 11px;
+  }
+  .presence .metric small {
+    font-size: 11px;
+  }
+}
+@media (max-width: 365px) {
+  .periods button {
+    font-size: 10px;
+    padding-inline: 2px;
+  }
+  .segments select {
+    width: 100%;
+    max-width: none;
+  }
+}

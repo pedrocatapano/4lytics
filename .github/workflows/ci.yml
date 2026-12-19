@@ -1,0 +1,44 @@
+name: Validar plataforma
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_PASSWORD: ${{ github.run_id }}-${{ github.run_attempt }}
+        ports:
+          - 127.0.0.1:55432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      WRANGLER_SEND_METRICS: 'false'
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - run: npm run check
+      - run: npm test
+      - run: npm run smoke
+      - run: npm run test:postgres
+        env:
+          TEST_PG_PORT: 55432
+          TEST_PG_PASSWORD: ${{ github.run_id }}-${{ github.run_attempt }}
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:browser
+      - run: npm run test:dashboard
+      - run: npm run bundle:admin
+      - run: npm run bundle
+      - run: npm run build:sdk

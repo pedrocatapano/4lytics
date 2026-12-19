@@ -1,0 +1,115 @@
+.perfreport h2 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.perfreport h2 svg {
+  color: var(--muted);
+}
+.perfreport .samplecount {
+  display: inline;
+  font-size: 13px;
+}
+.perferrors > strong {
+  display: block;
+  margin-top: 20px;
+  font-size: 29px;
+  font-weight: 600;
+}
+.perfrow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  border-top: 1px solid var(--line);
+  font-size: 13px;
+  padding: 12px 0;
+  color: #c6d0de;
+}
+.perfrow:last-child {
+  padding-bottom: 0;
+}
+.perfrow b {
+  font-weight: 600;
+  color: #e0e9f4;
+  white-space: nowrap;
+}
+.perfrow small {
+  margin-top: 3px;
+  font-size: 11px;
+}
+.perfplot {
+  height: 134px;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  margin: 15px 8px 38px;
+  border-bottom: 1px solid var(--line);
+  background: repeating-linear-gradient(to top, transparent 0 32px, #222c36 32px 33px);
+}
+.perfbar,
+.perfbar:hover:enabled {
+  flex: 1;
+  max-width: 90px;
+  border: 0;
+  background: transparent;
+  padding: 0;
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  min-width: 0;
+}
+.perfbar span {
+  display: block;
+  width: 65%;
+  max-width: 40px;
+  border-radius: 4px 4px 0 0;
+  opacity: 0.84;
+}
+.perfbar:focus-visible span,
+.perfbar:hover span {
+  opacity: 1;
+}
+.perfbar small {
+  position: absolute;
+  bottom: -22px;
+  font-size: 11px;
+  font-weight: 400;
+}
+.perfgoal {
+  position: absolute;
+  left: 0;
+  right: 0;
+  border-bottom: 1px dashed #c7d3e7;
+  pointer-events: none;
+  z-index: 1;
+}
+.perflegend {
+  display: flex;
+  gap: 12px;
+  font-size: 11px;
+  color: #b6c3d2;
+  flex-wrap: wrap;
+}
+.perflegend span {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.perflegend span:before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  background: #49d4b3;
+}
+.perflegend span:nth-child(2):before {
+  background: #f5b45f;
+}
+.perflegend span:last-child:before {
+  width: 14px;
+  border-top: 1px dashed #c7d3e7;
+  background: none;
+  height: 0;
+}

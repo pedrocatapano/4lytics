@@ -1,0 +1,75 @@
+import { expect, test } from '@playwright/test'
+
+test('comportamento, filtros e medição consentida com SDK real', async ({ page }, info) => {
+  const posts: string[] = []
+  page.on('request', (req) => {
+    if (req.url().includes('/events') && req.method() === 'POST') posts.push(req.postData() ?? '')
+  })
+  await page.goto('/')
+  await page.getByRole('button', { name: 'Comportamento', exact: true }).click()
+  const count = page.locator('.presence strong').first()
+  await expect(count).toBeVisible()
+  const initial = Number((await count.innerText()).replaceAll('.', ''))
+  expect(initial).toBeGreaterThan(0)
+  for (const width of [1366, 375, 320]) {
+    await page.setViewportSize({ width, height: 900 })
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width)
+    await page.screenshot({ path: info.outputPath('behavior-' + width + '.png'), fullPage: true })
+  }
+  await page.getByLabel('Dispositivo', { exact: true }).selectOption('mobile')
+  await expect(count).not.toHaveText(initial.toLocaleString('pt-BR'))
+  await page.getByLabel('Origem', { exact: true }).selectOption('github')
+  await expect(page.locator('.sources .bar')).toHaveCount(1)
+  await page.getByText('Limpar filtros').click()
+  const consent = page.getByLabel('Permitir medição nesta aba')
+  const send = page.getByRole('button', { name: 'Simular visualização' })
+  await expect(send).toBeDisabled()
+  expect(posts).toHaveLength(0)
+  await consent.check()
+  await send.click()
+  await expect(count).toHaveText((initial + 1).toLocaleString('pt-BR'))
+  await send.click()
+  await expect(send).toBeEnabled()
+  expect(posts.length).toBeGreaterThanOrEqual(2)
+  const first = JSON.parse(posts[0])
+  const last = JSON.parse(posts.at(-1)!)
+  expect(first.visit.id).toBe(last.visit.id)
+  expect(last.visit.views).toBe(2)
+  expect(last.visit.device).toBe('mobile')
+  await expect(count).toHaveText((initial + 1).toLocaleString('pt-BR'))
+  await consent.uncheck()
+  await expect(send).toBeDisabled()
+  await page.getByRole('button', { name: '7 dias' }).click()
+  await expect(count).not.toHaveText((initial + 1).toLocaleString('pt-BR'))
+})
+
+test('atualização configurável faz pausa quando a aba fica oculta', async ({ page }) => {
+  await page.clock.install()
+  let reads = 0
+  page.on('request', (r) => {
+    if (r.url().includes('/behavior?')) reads++
+  })
+  await page.goto('/#comportamento')
+  await expect(page.locator('.body > .presence')).toBeVisible()
+  await page.clock.fastForward(60000)
+  expect(reads).toBe(1)
+  const firstRead = await page.locator('footer').innerText()
+  await page.getByLabel('Atualização automática').selectOption('30')
+  await expect.poll(() => reads).toBe(2)
+  await expect(page.locator('footer')).not.toHaveText(firstRead)
+  const manual = await page.locator('footer').innerText()
+  await page.evaluate(() => {
+    Object.defineProperty(document, 'hidden', { configurable: true, value: true })
+    document.dispatchEvent(new Event('visibilitychange'))
+  })
+  await page.clock.fastForward(60000)
+  expect(reads).toBe(2)
+  await page.evaluate(() => {
+    Object.defineProperty(document, 'hidden', { configurable: true, value: false })
+    document.dispatchEvent(new Event('visibilitychange'))
+  })
+  await expect.poll(() => reads).toBe(3)
+  await expect(page.locator('footer')).not.toHaveText(manual)
+  await page.clock.fastForward(31000)
+  await expect.poll(() => reads).toBe(4)
+})
