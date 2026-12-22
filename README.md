@@ -2,7 +2,7 @@
 
 Painel de análise de tráfego e desempenho web. Compare as origens de uma campanha, acompanhe cada etapa do funil de conversão e veja como o tempo de carregamento varia por dispositivo.
 
-**[Abrir demonstração](https://pedrocatapano.github.io/4lytics/)** · [Ver no portfólio](https://pedrocatapano.vercel.app/#projetos/4lytics) · [Executar localmente](#executar-localmente) · [English](README.en.md)
+**[Abrir demonstração](https://pedrocatapano.github.io/4lytics/)** · [Executar localmente](#executar-localmente) · [English](README.en.md)
 
 [![CI](https://github.com/pedrocatapano/4lytics/actions/workflows/ci.yml/badge.svg)](https://github.com/pedrocatapano/4lytics/actions/workflows/ci.yml) · [MIT](LICENSE) · TypeScript · React · PostgreSQL · Cloudflare Workers
 
