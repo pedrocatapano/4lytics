@@ -1,16 +1,18 @@
 # 4lytics
 
-**[Abrir demonstração](https://pedrocatapano.github.io/4lytics/)** · Explore o painel sem login. Os dados são fictícios e as alterações ficam na aba até recarregar. O primeiro acesso baixa o PostgreSQL em WebAssembly.
+Painel de análise de tráfego e desempenho web. Compare as origens de uma campanha, acompanhe cada etapa do funil de conversão e veja como o tempo de carregamento varia por dispositivo.
 
-**Análise de tráfego e observabilidade web** · [English](README.en.md) · [Executar localmente](#executar-localmente) · [Arquitetura](#arquitetura) · [Configuração própria](docs/configuracao.md)
+**[Abrir demonstração](https://pedrocatapano.github.io/4lytics/)** · [Ver no portfólio](https://pedrocatapano.vercel.app/#projetos/4lytics) · [Executar localmente](#executar-localmente) · [English](README.en.md)
 
 [![CI](https://github.com/pedrocatapano/4lytics/actions/workflows/ci.yml/badge.svg)](https://github.com/pedrocatapano/4lytics/actions/workflows/ci.yml) · [MIT](LICENSE) · TypeScript · React · PostgreSQL · Cloudflare Workers
 
-Uma campanha trouxe mais visitas. Quais páginas ganharam tráfego? Quantas sessões chegaram ao contato? O tempo de carregamento mudou no celular? O 4lytics reúne essas perguntas em um painel com comparações por período, navegação e desempenho do navegador.
+Em [Campanhas](https://pedrocatapano.github.io/4lytics/#campanhas), compare as duas origens de `lancamento`. Em [Metas e funis](https://pedrocatapano.github.io/4lytics/#metas), selecione **Início do período de teste** para ver quantas sessões entraram no funil e quantas tiveram uma conversão confirmada.
 
 ![Visão geral do tráfego na demonstração](docs/images/overview.png)
 
-*As capturas usam a loja de demonstração e dados fictícios.*
+A demonstração abre sem login e usa dados de exemplo. No primeiro acesso, o navegador baixa o PostgreSQL em WebAssembly. Recarregar a página descarta as alterações.
+
+[Arquitetura](#arquitetura) · [Testes](#testes) · [Configuração própria](docs/configuracao.md)
 
 ## Executar localmente
 
