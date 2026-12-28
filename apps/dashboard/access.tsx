@@ -188,7 +188,6 @@ export function AccessPanel({
   refresh: () => void
 }) {
   const [query, setQuery] = useState<Query>({ ip: '', days: 14, page: 0 })
-  const olderDemo = useRef(false)
   const [input, type] = useState('')
   const [response, display] = useState<{ result: AccessReport; query: Query }>()
   const result = response?.result
@@ -202,20 +201,14 @@ export function AccessPanel({
     api<AccessReport>(
       'sites/' + site.id + '/access',
       'POST',
-      { ...(olderDemo.current ? { days: query.days, page: query.page } : query), ip: query.ip || undefined },
+      { ...query, ip: query.ip || undefined },
       ctrl.signal,
     )
-      .then(async (report) => {
+      .then((report) => {
         if (cancelled) return
         if (query.page > 0 && !report.rows.length) {
           setQuery({ ...query, page: 0 })
           return
-        }
-        if (demo && report.enabled && !report.analysis && report.rows.length === report.total) {
-          olderDemo.current = true
-          const { singlePage } = await import('./single-page.ts')
-          if (cancelled) return
-          report = singlePage(report, query)
         }
         display({ result: report, query })
       })

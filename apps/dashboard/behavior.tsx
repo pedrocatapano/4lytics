@@ -109,7 +109,7 @@ function TestSession({ site, reload }: { site: Site; reload: () => void }) {
   )
 }
 
-export function Bar({
+function Bar({
   n,
   total,
   label,
