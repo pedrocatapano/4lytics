@@ -12,7 +12,7 @@ O projeto está publicado e em uso.
 
 ## Demonstração
 
-A [demonstração pública](https://pedrocatapano.github.io/4lytics/) abre sem login e usa dados fictícios. A API do painel e o PostgreSQL rodam no próprio navegador, em WebAssembly, e por isso o primeiro acesso baixa o banco. Ela não tem coletor nem autenticação real, e recarregar a página descarta as alterações.
+A [demonstração pública](https://pedrocatapano.github.io/4lytics/) abre sem login e usa dados fictícios. A API do painel e o PostgreSQL rodam no próprio navegador, em WebAssembly, e por isso o primeiro acesso baixa o banco. Ela não recebe eventos de sites nem tem autenticação real, e recarregar a página descarta as alterações.
 
 1. Em [Campanhas](https://pedrocatapano.github.io/4lytics/#campanhas), compare as duas origens de `lancamento`.
 2. Em [Metas e funis](https://pedrocatapano.github.io/4lytics/#metas), selecione **Início do período de teste** para ver quantas sessões entraram no funil e quantas tiveram a conversão confirmada.
@@ -34,7 +34,7 @@ A [demonstração pública](https://pedrocatapano.github.io/4lytics/) abre sem l
 | [Comportamento](docs/comportamento.md) | Tempo ativo, engajamento, rolagem, [páginas, seções e caminhos](docs/paginas.md) |
 | [Sessões e IPs](docs/acessos.md) | Histórico por sessão, filtros e mapa por país e região, só para o proprietário |
 | [Desempenho](docs/desempenho.md) | LCP, INP e CLS no percentil 75, tempos de carregamento e erros no navegador |
-| [Infraestrutura](docs/infraestrutura.md) | Verificação da API, do banco e do coletor, com estimativa de armazenamento |
+| [Infraestrutura](docs/infraestrutura.md) | Verificação dos serviços da plataforma, com estimativa de armazenamento |
 | [Sites](docs/instalacao.md) | Cadastro de origens e códigos, geração do SDK para HTML ou React e verificação da instalação |
 
 ## Stack

@@ -14,7 +14,7 @@ The project is live and in use.
 
 ## Demo
 
-The [public demo](https://pedrocatapano.github.io/4lytics/) opens without signing in and uses fictional data. The dashboard API and PostgreSQL run in your browser through WebAssembly, so the first visit downloads the database. It has no collector and no real authentication, and reloading the page discards any changes.
+The [public demo](https://pedrocatapano.github.io/4lytics/) opens without signing in and uses fictional data. The dashboard API and PostgreSQL run in your browser through WebAssembly, so the first visit downloads the database. It does not receive events from sites and has no real authentication, and reloading the page discards any changes.
 
 1. In [Campanhas](https://pedrocatapano.github.io/4lytics/#campanhas) (campaigns), compare the two sources of `lancamento`.
 2. In [Metas e funis](https://pedrocatapano.github.io/4lytics/#metas) (goals and funnels), select **Início do período de teste** to see how many sessions entered the funnel and how many had a confirmed conversion.
@@ -36,7 +36,7 @@ The [public demo](https://pedrocatapano.github.io/4lytics/) opens without signin
 | [Behavior](docs/comportamento.md) | Active time, engagement, scroll depth, [pages, sections and paths](docs/paginas.md) |
 | [Sessions and IPs](docs/acessos.md) | Session history, filters and a map by country and region, for the owner only |
 | [Performance](docs/desempenho.md) | LCP, INP and CLS at the 75th percentile, load times and browser errors |
-| [Infrastructure](docs/infraestrutura.md) | API, database and collector checks, with a storage estimate |
+| [Infrastructure](docs/infraestrutura.md) | Platform service checks, with a storage estimate |
 | [Sites](docs/instalacao.md) | Origin and code registration, SDK generation for HTML or React and installation checks |
 
 ## Stack
@@ -52,7 +52,7 @@ The [public demo](https://pedrocatapano.github.io/4lytics/) opens without signin
 
 ## Run locally
 
-Use Node.js 24 and npm. The collector runs on your machine and the in-memory PostgreSQL uses PGlite. No external account or API key is required.
+Use Node.js 24 and npm. The local app starts a local collector and an in-memory PostgreSQL database via PGlite. No external account or API key is required.
 
 ~~~sh
 git clone https://github.com/pedrocatapano/4lytics.git
@@ -79,7 +79,7 @@ flowchart LR
   A -->|Workspace-scoped queries| PG
 ~~~
 
-The diagram shows the hosted environment. The [collector](services/collector/app.ts) receives events from the sites. The browser signs in directly with Supabase Auth, and the [admin API](services/admin/api.ts) validates the token and checks which workspaces the account can access before querying data. In local mode, test profiles replace Supabase.
+The diagram shows the hosted environment. The browser signs in directly with Supabase Auth, and the [admin API](services/admin/api.ts) validates the token and checks which workspaces the account can access before querying data. In local mode, test profiles replace Supabase.
 
 ### Technical decisions
 
