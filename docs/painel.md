@@ -16,7 +16,7 @@ Para começar sem registros de exemplo, execute `npm run dashboard:preview -- --
 
 ### Demonstração com dados de exemplo
 
-Execute `npm run dashboard` com Node.js 24 e abra [o painel](http://127.0.0.1:4174). O servidor de desenvolvimento inicia o painel e um coletor na porta 8788. Usa uma instância PGlite descartável e um espaço próprio. Reiniciar apaga as alterações. O laboratório das portas 4173 e 8787 é independente.
+Execute `npm run demo` com Node.js 24 e abra [o painel](http://127.0.0.1:4175). O servidor de desenvolvimento inicia o painel e um coletor na porta 8789. Usa uma instância PGlite descartável e um espaço próprio. Reiniciar apaga as alterações. O laboratório das portas 4173 e 8787 é independente.
 
 O primeiro acesso entra no perfil de proprietário da demonstração. Use **Sair** para experimentar o perfil de leitor. A sessão de teste expira em 30 minutos e usa um cookie HttpOnly restrito a /api com SameSite Strict. O marcador local demo-entered evita nova entrada automática após sair. A conta local pode ser escolhida livremente e só existe no processo de desenvolvimento.
 
