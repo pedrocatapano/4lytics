@@ -22,8 +22,7 @@ export type Access = {
 }
 export const pageSize = 25
 export const facetSize = 15
-export const accessGroups = ['state', 'device', 'source', 'address', 'location'] as const
-export type AccessGroup = (typeof accessGroups)[number]
+export type AccessGroup = 'state' | 'device' | 'source' | 'address' | 'location'
 export type AccessFilters = Partial<Record<AccessGroup, string[]>>
 export type AccessQuery = {
   ip: string
